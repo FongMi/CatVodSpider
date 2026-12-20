@@ -2,27 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-configurations {
-    sardine {
-        canBeConsumed = false
-        transitive = false
-    }
-}
-
-def sardineJar = layout.buildDirectory.file('libs/sardine.jar')
-def extractSardine = tasks.register('extractSardine') {
-    inputs.files(configurations.sardine)
-    outputs.file(sardineJar)
-    doLast {
-        copy {
-            from zipTree(configurations.sardine.singleFile)
-            include 'classes.jar'
-            rename 'classes.jar', 'sardine.jar'
-            into sardineJar.get().asFile.parentFile
-        }
-    }
-}
-
 android {
     namespace = 'com.github.catvod'
     enableKotlin = false
@@ -55,15 +34,11 @@ android {
 }
 
 dependencies {
-    sardine libs.sardine.android
-    compileOnly files(sardineJar).builtBy(extractSardine)
     compileOnly files('libs/catvod-api.jar', 'libs/quickjs-api.jar')
     compileOnly(libs.okhttp) { transitive = false }
     compileOnly libs.androidx.annotation
     compileOnly libs.androidx.core
     compileOnly libs.gson
     compileOnly libs.guava
-    compileOnly libs.smbj
-    compileOnly libs.slf4j
     implementation libs.jsoup
 }

@@ -18,14 +18,6 @@
   ],
   "sites": [
     {
-      "key": "local",
-      "name": "Local",
-      "type": 3,
-      "api": "csp_Local",
-      "searchable": 0,
-      "changeable": 0
-    },
-    {
       "key": "market",
       "name": "Market",
       "type": 3,
