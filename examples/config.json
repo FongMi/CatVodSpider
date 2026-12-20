@@ -59,6 +59,174 @@
         "web_url": "https://example.com/",
         "cookie_name": "session_id"
       }
+    },
+    {
+      "key": "local",
+      "name": "本機檔案",
+      "type": 3,
+      "api": "./python/file_media.py",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 1,
+      "changeable": 0
+    },
+    {
+      "key": "local-lan",
+      "name": "區網檔案",
+      "type": 3,
+      "api": "./python/file_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": [
+        {
+          "id": "smb",
+          "name": "SMB",
+          "source": "smb",
+          "url": "",
+          "username": "",
+          "password": ""
+        },
+        {
+          "id": "webdav",
+          "name": "WebDAV",
+          "source": "webdav",
+          "url": "",
+          "username": "",
+          "password": ""
+        },
+        {
+          "id": "dlna",
+          "name": "DLNA",
+          "source": "dlna",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "key": "smb",
+      "name": "SMB",
+      "type": 3,
+      "api": "./python/file_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "smb",
+        "url": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "key": "webdav",
+      "name": "WebDAV",
+      "type": 3,
+      "api": "./python/file_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "webdav",
+        "url": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "key": "dlna",
+      "name": "DLNA",
+      "type": 3,
+      "api": "./python/file_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "dlna",
+        "url": ""
+      }
+    },
+    {
+      "key": "emby",
+      "name": "Emby",
+      "type": 3,
+      "api": "./python/server_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "emby",
+        "client": "TV",
+        "clientVersion": "1.0",
+        "url": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "key": "jellyfin",
+      "name": "Jellyfin",
+      "type": 3,
+      "api": "./python/server_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "jellyfin",
+        "client": "TV",
+        "clientVersion": "1.0",
+        "url": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "key": "plex",
+      "name": "Plex",
+      "type": 3,
+      "api": "./python/server_media.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "source": "plex",
+        "client": "TV",
+        "clientVersion": "1.0",
+        "url": "",
+        "token": ""
+      }
+    },
+    {
+      "key": "xtream",
+      "name": "Xtream 點播",
+      "type": 3,
+      "api": "./python/xtream.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "ext": {
+        "url": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "key": "market",
+      "name": "Market",
+      "type": 3,
+      "api": "csp_Market",
+      "searchable": 0,
+      "changeable": 0,
+      "ext": "./market.json"
+    },
+    {
+      "key": "push_agent",
+      "name": "Push",
+      "type": 3,
+      "api": "csp_Push",
+      "searchable": 0,
+      "changeable": 0,
+      "timeout": 60
     }
   ],
   "spider": "../jar/custom_spider.jar",
@@ -89,6 +257,84 @@
         "web_url": "https://example.com/",
         "cookie_name": "session_id"
       }
+    },
+    {
+      "name": "TVHeadend",
+      "api": "./python/tvheadend.py",
+      "ext": {
+        "url": "",
+        "profile": "pass",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
+      "name": "Xtream 直播",
+      "api": "./python/xtream.py",
+      "ext": {
+        "url": "",
+        "username": "",
+        "password": "",
+        "output": "m3u8"
+      }
+    },
+    {
+      "name": "MQiTV",
+      "api": "csp_MQiTV",
+      "ext": [
+        {
+          "name": "Hotel A",
+          "url": "https://127.0.0.1:4433"
+        },
+        {
+          "name": "Hotel B",
+          "url": "http://127.0.0.1"
+        }
+      ]
     }
+  ],
+  "doh": [
+    {
+      "name": "Google",
+      "url": "https://dns.google/dns-query",
+      "ips": [
+        "8.8.4.4",
+        "8.8.8.8"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://cloudflare-dns.com/dns-query",
+      "ips": [
+        "1.1.1.1",
+        "1.0.0.1",
+        "2606:4700:4700::1111",
+        "2606:4700:4700::1001"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "name": "sniffer",
+      "hosts": [
+        "api.52wyb.com"
+      ],
+      "regex": [
+        "m3u8?pt=m3u8"
+      ]
+    },
+    {
+      "name": "click",
+      "hosts": [
+        "www.maolvys.com"
+      ],
+      "script": [
+        "document.getElementsByClassName('swal-button swal-button--confirm')[0].click()"
+      ]
+    }
+  ],
+  "ads": [
+    "static-mozai.4gtv.tv",
+    "s3t3d2y8.afcdn.net"
   ]
 }

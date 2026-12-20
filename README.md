@@ -14,7 +14,7 @@ TV 的 Java、Python 與 QuickJS 爬蟲及範例，基於 [CatVod](https://githu
 
 修改 [examples/config.json](examples/config.json) 的 `api` 與 `ext`，再讓 TV 載入這份配置。Java 需先打包；Python／QuickJS 可直接載入。
 
-使用本機路徑或網站皆可，保留 `examples` 與 `jar` 的相對位置。現有 Java 爬蟲配置見 [json/config.json](json/config.json)。
+使用本機路徑或網站皆可，保留 `examples` 與 `jar` 的相對位置。同一份配置也包含 Java 爬蟲入口。AList 來源格式見 [examples/alist.json](examples/alist.json)。
 
 ## 打包 JAR
 
