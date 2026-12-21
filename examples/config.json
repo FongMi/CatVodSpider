@@ -211,6 +211,21 @@
       }
     },
     {
+      "key": "stalker",
+      "name": "Stalker Portal 點播",
+      "type": 3,
+      "api": "./python/stalker.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1,
+      "ext": {
+        "url": "",
+        "mac": "",
+        "username": "",
+        "password": ""
+      }
+    },
+    {
       "key": "market",
       "name": "Market",
       "type": 3,
@@ -276,6 +291,17 @@
         "username": "",
         "password": "",
         "output": "m3u8"
+      }
+    },
+    {
+      "name": "Stalker Portal 直播",
+      "api": "./python/stalker.py",
+      "ext": {
+        "url": "",
+        "mac": "",
+        "username": "",
+        "password": "",
+        "liveFormat": "ts"
       }
     },
     {
