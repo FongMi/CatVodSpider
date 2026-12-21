@@ -286,11 +286,13 @@
     {
       "name": "Xtream 直播",
       "api": "./python/xtream.py",
+      "epg": "",
       "ext": {
         "url": "",
         "username": "",
         "password": "",
-        "output": "m3u8"
+        "output": "m3u8",
+        "xmltv": true
       }
     },
     {
