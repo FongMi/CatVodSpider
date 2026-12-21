@@ -321,8 +321,11 @@ class Spider(BaseSpider):
         if not url:
             raise ValueError('Stalker Portal 未提供可播放的 HTTP(S) 網址')
         result = {'parse': 0, 'url': url}
+        tracks = data.get('subtitles')
+        if kind != 'vod' or not isinstance(tracks, list):
+            return result
         subtitles = []
-        for row in data.get('subtitles') or []:
+        for row in tracks:
             if not isinstance(row, dict):
                 continue
             file = stream_url(url, row.get('file'), relative=True)
