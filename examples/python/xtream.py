@@ -64,6 +64,9 @@ class Spider(BaseSpider):
         self.output = str(options.get('output') or 'm3u8').strip().lower()
         if self.output not in LIVE_FORMATS:
             raise ValueError('Xtream 的 ext.output 只支援 ts 或 m3u8')
+        self.xmltv = options.get('xmltv', True)
+        if not isinstance(self.xmltv, bool):
+            raise ValueError('Xtream 的 ext.xmltv 必須是布林值')
 
     def server(self):
         parts = urlsplit(self.base)
@@ -250,7 +253,7 @@ class Spider(BaseSpider):
         names = {ident: name for row in self.rows('get_live_categories')
                  if (ident := identifier(row.get('category_id'))) and (name := str(row.get('category_name') or '').strip())}
         groups = {}
-        epg = self.proxyUrl({'xmltv': '1'})
+        epg = self.proxyUrl({'xmltv': '1'}) if self.xmltv else ''
         for row in self.rows('get_live_streams'):
             ident = identifier(row.get('stream_id'))
             name = str(row.get('name') or '').strip()
@@ -264,11 +267,13 @@ class Spider(BaseSpider):
             item['logo'] = item['logo'] or art(row.get('stream_icon'))
             tvg_id = str(row.get('epg_channel_id') or '').strip()
             if tvg_id and 'tvgId' not in item:
-                item.update({'tvgId': tvg_id, 'epg': epg})
+                item['tvgId'] = tvg_id
+                if epg:
+                    item['epg'] = epg
         return [{'name': group, 'channel': list(channels.values())} for group, channels in groups.items()]
 
     def proxy(self, params):
-        if params.get('xmltv') != '1':
+        if not self.xmltv or params.get('xmltv') != '1':
             return [404, 'text/plain', '']
         response = self.net.stream(self.server() + '/xmltv.php', {'params': self.params, 'redirect': 0})
         status = response['code']
